@@ -2,7 +2,9 @@
 
 Atmosphere is a complete Progressive Web App and lighting-control server for immersive audience experiences. It provides an audience-facing light display, admin controls, and live scene updates.
 
-## Quick start
+## Start here on Windows
+
+For the full Windows installation, private PIN setup, iPad/Mac access, audience-phone testing, OpenCue connection, firewall troubleshooting, and safe commissioning steps, follow the **[Windows setup guide](docs/WINDOWS-SETUP.md)**.
 
 ### Requirements
 
@@ -10,21 +12,19 @@ Atmosphere is a complete Progressive Web App and lighting-control server for imm
 
 ### Install and run
 
-```bash
-# Install dependencies
+```powershell
 npm install
-
-# Create your local configuration file
-cp config.example.json config.json
-
-# Start the server
+$env:ADMIN_PIN = "CHOOSE-YOUR-OWN-PIN"
 npm start
 ```
+
+Set your own private PIN in the same PowerShell window before starting the server. Do not use the example PIN for a live setup, and never commit your PIN or session cookies to GitHub.
 
 Then open:
 
 - Audience page: http://localhost:3000/
 - Admin dashboard: http://localhost:3000/admin.html
+- Compact XT-inspired desk: http://localhost:3000/compact-xt.html
 
 The server uses port 3000 by default. To run in development mode with file watching, use `npm run dev` instead of `npm start`.
 
@@ -40,49 +40,15 @@ The server uses port 3000 by default. To run in development mode with file watch
 - HTML, CSS, and vanilla JavaScript front end
 - Node.js server runtime with Express and WebSockets
 
-## Technology
-
-- Node.js 20+
-- Express
-- WebSockets via the `ws` package
-- UDP networking via Node built-ins
-- HTML, CSS, and JavaScript
-
-## Installation
-
-From the project root, install dependencies:
-
-```bash
-npm install
-```
-
-## Run the app
-
-Start the server in normal mode:
-
-```bash
-npm start
-```
-
-Start development mode with file watching:
-
-```bash
-npm run dev
-```
-
-## Access the application
-
-- Audience page: http://localhost:3000/
-- Admin dashboard: http://localhost:3000/admin.html
-- Alternate admin route: http://localhost:3000/admin
-
 ## Configuration
 
-The app uses a local config file based on `config.example.json`. Copy it to `config.json` before starting the server:
+The app reads `config.json` if present and otherwise falls back to `config.example.json`. Copy the example only if you need local configuration overrides:
 
-```bash
-cp config.example.json config.json
+```powershell
+Copy-Item config.example.json config.json
 ```
+
+Keep local settings and secrets out of GitHub. The `ADMIN_PIN` environment variable overrides the PIN in the config file.
 
 Key settings include:
 
@@ -101,40 +67,33 @@ ESP-NET can be disabled with `"enabled": false` under `espnet`. The listener acc
 
 Run the automated tests:
 
-```bash
+```powershell
 npm test
 ```
 
 Additional scripts:
 
-```bash
+```powershell
 npm run simulate:artnet
 npm run simulate:sacn
 npm run simulate:espnet
 npm run loadtest
 ```
 
-## Troubleshooting
-
-- If the web app does not load, confirm the Node process is running and the configured port is correct.
-- If the admin dashboard cannot connect, check the WebSocket connection and browser console.
-- If Art-Net, sACN, or ESP-NET input is missing, confirm the configured UDP ports are open (6454, 5568, and 3333 by default).
-- If the audience display is not updating, inspect the server logs and WebSocket state.
-
-
 ## Compact XT desk integration
 
-Atmosphere includes a Compact XT-inspired operator page at:
+Atmosphere serves the Compact XT-inspired operator page at `/compact-xt.html`. Open it from the Atmosphere server's own address, for example `http://<server-ip>:3000/compact-xt.html`, and use the staff PIN to connect.
 
-`http://localhost:3000/compact-xt.html`
+The Atmosphere panel controls the audience phone display. It does not send DMX to physical stage fixtures. Use the separate OpenCue connection in the desk for the physical stage rig.
 
-Open that page from the Atmosphere server's own address (for example, `http://<server-ip>:3000/compact-xt.html`) and use the staff PIN to connect. It provides audience-display colour, brightness, effect, and blackout controls. The page uses the existing authenticated admin session and does not store the PIN.
+See [Compact XT integration](docs/COMPACT-XT.md) for the API mapping and [Windows setup guide](docs/WINDOWS-SETUP.md) for the complete setup.
 
-This integration controls the Atmosphere audience display and its connected phones. It does not replace a stage lighting console or output DMX to physical fixtures. Use the separate OpenCue connection in the desk for the physical stage rig.
+## Security
 
-The `npm start` entry point now loads the same HTTP/API server used by the Art-Net simulator, with the ESP-NET receiver started alongside it.
-
-See [Compact XT integration](docs/COMPACT-XT.md) for details.
+- Keep Atmosphere on a trusted private network.
+- Do not publish the staff PIN, session cookie, or admin API to the public internet.
+- Never commit private `config.json` files or secrets.
+- Have a qualified technical lead supervise live rig commissioning and operation.
 
 ## License
 
