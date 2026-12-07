@@ -12,7 +12,7 @@ const {
   chooseWinningSource,
   createArtDmxPacket,
   createSacnPacket,
-} = require('./lighting');
+} = require('../server/dmx');
 
 const APP_ROOT = path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(APP_ROOT, 'public');
