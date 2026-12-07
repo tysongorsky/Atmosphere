@@ -121,6 +121,21 @@ npm run loadtest
 - If Art-Net, sACN, or ESP-NET input is missing, confirm the configured UDP ports are open (6454, 5568, and 3333 by default).
 - If the audience display is not updating, inspect the server logs and WebSocket state.
 
+
+## Compact XT desk integration
+
+Atmosphere includes a Compact XT-inspired operator page at:
+
+`http://localhost:3000/compact-xt.html`
+
+Open that page from the Atmosphere server's own address (for example, `http://<server-ip>:3000/compact-xt.html`) and use the staff PIN to connect. It provides audience-display colour, brightness, effect, and blackout controls. The page uses the existing authenticated admin session and does not store the PIN.
+
+This integration controls the Atmosphere audience display and its connected phones. It does not replace a stage lighting console or output DMX to physical fixtures. Use the separate OpenCue connection in the desk for the physical stage rig.
+
+The `npm start` entry point now loads the same HTTP/API server used by the Art-Net simulator, with the ESP-NET receiver started alongside it.
+
+See [Compact XT integration](docs/COMPACT-XT.md) for details.
+
 ## License
 
 This project is licensed personal only reach out to tyson@neighbourhoodchurch.ca for rights to use this software
