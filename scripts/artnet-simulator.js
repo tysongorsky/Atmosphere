@@ -167,7 +167,7 @@ function handleSourceData(protocol, data) {
     sourceList.splice(existingIndex, 1);
   }
 
-  sourceList.push({ ...data, sourceId, ok: true, channels: channels.slice(0, 6) });
+  sourceList.push({ ...data, sourceId, ok: true, lastUpdated: Date.now(), channels: channels.slice(0, 6) });
   while (sourceList.length > 32) {
     sourceList.shift();
   }
