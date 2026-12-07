@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createSacnPacket, parseSacnPacket } = require('../server/lighting');
+const { createSacnPacket, parseSacnPacket } = require('../server/dmx');
 
 test('sACN parser accepts valid packets', () => {
   const packet = createSacnPacket({ universe: 8, priority: 200, sequence: 5, sourceName: 'DemoConsole', channels: [10, 20, 30, 40, 50, 60] });
