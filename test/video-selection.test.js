@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { chooseWinningSource } = require('../server/lighting');
+const { chooseWinningSource } = require('../server/dmx');
 
 test('Stale sources are ignored by arbitration', () => {
   const stale = { protocol: 'sACN', priority: 150, channels: [10, 10, 10, 50, 0, 1], lastUpdated: Date.now() - 60000 };
