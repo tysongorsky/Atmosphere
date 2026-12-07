@@ -21,8 +21,9 @@ function formatHexColor(red, green, blue) {
   return '#' + [red, green, blue].map((value) => clampByte(value).toString(16).padStart(2, '0')).join('');
 }
 
-function chooseWinningSource(sources = []) {
-  return [...sources].sort((a, b) => Number(b.priority || 0) - Number(a.priority || 0))[0] || null;
+function chooseWinningSource(sources = [], now = Date.now(), maxAgeMs = 5000) {
+  const fresh = sources.filter((source) => !Number.isFinite(source.lastUpdated) || now - source.lastUpdated <= maxAgeMs);
+  return [...fresh].sort((a, b) => Number(b.priority || 0) - Number(a.priority || 0))[0] || null;
 }
 
 function parseArtDmxPacket(packet, { source = null, priority = 50 } = {}) {
@@ -32,7 +33,7 @@ function parseArtDmxPacket(packet, { source = null, priority = 50 } = {}) {
   const universe = packet.readUInt16LE(14);
   const length = packet.readUInt16BE(16);
   if (length < 2 || length > 512 || packet.length < 18 + length) return { ok: false, reason: 'artnet-data-length' };
-  return { ok: true, protocol: 'Art-Net', universe, priority, source, channels: Array.from(packet.subarray(18, 18 + length)) };
+  return { ok: true, protocol: 'Art-Net', universe, priority, sequence: packet[12], source, channels: Array.from(packet.subarray(18, 18 + length)) };
 }
 
 function parseSacnPacket(packet, { source = null, sourceName = null, priority = 100 } = {}) {
@@ -44,7 +45,7 @@ function parseSacnPacket(packet, { source = null, sourceName = null, priority = 
   const actualName = sourceName || packet.subarray(44, 108).toString('ascii').replace(/\0/g, '').trim();
   return {
     ok: true, protocol: 'sACN', universe, priority: packet[108] || priority,
-    source, sourceName: actualName, channels: Array.from(packet.subarray(126, 125 + count))
+    source, sourceName: actualName, sequence: packet[111], channels: Array.from(packet.subarray(126, 125 + count))
   };
 }
 
