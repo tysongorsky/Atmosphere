@@ -85,7 +85,7 @@ main{padding:10px;max-width:1700px;margin:auto}.toolbar{display:grid;grid-templa
 </main>
 <script>
 (()=>{
-const $=id=>document.getElementById(id);let base='',token='',fixtures=[],selected=new Set(),cuelists=[];
+const $=id=>document.getElementById(id);if(window.location.hostname!=='localhost'&&window.location.hostname!=='127.0.0.1')$('api').value='http://'+window.location.hostname+':8000/api/v1';let base='',token='',fixtures=[],selected=new Set(),cuelists=[];
 const log=(m,cls='')=>{const el=$('log');el.textContent=(new Date().toLocaleTimeString()+'  '+m+'\n'+el.textContent).slice(0,5000)};
 const setStatus=(s,on=false)=>{$('status').textContent=s;$('dot').classList.toggle('on',on)};
 const api=async(path,method='GET',body=null)=>{if(!base||!token)throw Error('Connect to OpenCue first');const r=await fetch(base+path,{method,headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const t=await r.text();let data;try{data=t?JSON.parse(t):{}}catch{data=t}if(!r.ok)throw Error('HTTP '+r.status+': '+(typeof data==='string'?data:JSON.stringify(data)));return data};
