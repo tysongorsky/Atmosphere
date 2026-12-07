@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { mapDMXToState } = require('../server/lighting');
+const { mapDMXToState } = require('../server/dmx');
 
 test('DMX mapping resolves colour and effect correctly', () => {
   const mapped = mapDMXToState([255, 128, 64, 180, 128, 3]);
