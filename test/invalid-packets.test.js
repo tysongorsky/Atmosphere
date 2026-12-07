@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { mapDMXToState } = require('../server/lighting');
+const { mapDMXToState } = require('../server/dmx');
 
 test('Video cue values map to configured cue indexes', () => {
   const mapped = mapDMXToState([0, 0, 0, 180, 160, 1]);
