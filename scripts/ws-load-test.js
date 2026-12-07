@@ -1,5 +1,5 @@
 const dgram = require('node:dgram');
-const { createSacnPacket } = require('../server/lighting');
+const { createSacnPacket } = require('../server/dmx');
 
 const host = process.env.SACN_HOST || '127.0.0.1';
 const port = Number(process.env.SACN_PORT || 5568);
