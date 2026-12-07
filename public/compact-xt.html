@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191d"><title>Neighbourhood | Compact XT</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#1b1e24;--panel2:#242831;--line:#363b46;--muted:#9aa2b0;--text:#f2f4f7;--amber:#ffbd59;--green:#8bd49a;--red:#f07878;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.35 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}button{background:#303641;border:1px solid #464d59;border-radius:5px;padding:8px 10px;cursor:pointer}button:hover{border-color:var(--amber);background:#3a414d}button:active{transform:translateY(1px)}button:disabled{opacity:.4;cursor:not-allowed}
+.top{height:48px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#090a0d;border-bottom:1px solid #333;position:sticky;top:0;z-index:4}.brand{font-weight:800;letter-spacing:.12em;color:var(--amber)}.showname{font-weight:700}.status{margin-left:auto;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:#666}.dot.on{background:var(--green);box-shadow:0 0 8px #8bd49a}
+main{padding:10px;max-width:1700px;margin:auto}.toolbar{display:grid;grid-template-columns:minmax(260px,1.2fr) minmax(220px,1fr) minmax(220px,1fr);gap:8px;margin-bottom:9px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;min-width:0;overflow:hidden}.panel-head{padding:8px 10px;background:#22262e;border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.1em;color:#cbd1db;display:flex;justify-content:space-between;align-items:center}.panel-body{padding:10px}.field{display:flex;gap:6px;margin:5px 0}.field input,.field select{min-width:0;flex:1;background:#101318;border:1px solid #424955;border-radius:4px;padding:8px}.field label{color:var(--muted);font-size:11px;min-width:50px;align-self:center}.small{font-size:11px;color:var(--muted)}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.desk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:9px}.leftcol,.rightcol{display:flex;flex-direction:column;gap:9px}.section{padding:10px}.fixture-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.fixture{background:#292e37;border:1px solid #454c58;border-radius:5px;padding:9px 6px;text-align:left;min-height:62px}.fixture.selected{border:1px solid var(--amber);background:#4a3b25;box-shadow:inset 0 0 0 1px #ffbd5966}.fixture .num{display:block;color:var(--amber);font-size:10px;font-weight:800}.fixture .name{font-weight:700;display:block;margin-top:4px;overflow-wrap:anywhere}.fixture .addr{color:var(--muted);font-size:10px}
+.groupbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.groupbar button{font-size:11px}.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.preset{min-height:42px;font-weight:700;border-color:#555}.preset[data-color]{position:relative;padding-left:23px}.preset[data-color]:before{content:"";position:absolute;left:8px;top:50%;transform:translateY(-50%);width:9px;height:22px;border-radius:2px;background:var(--swatch)}
+.faderrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fader{background:#15181e;border:1px solid var(--line);border-radius:6px;padding:10px}.fader input{width:100%;accent-color:var(--amber)}.fader strong{font-size:18px;color:var(--amber)}.transport{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.transport button{font-weight:800;min-height:42px}.go{background:#35583e;border-color:#578765}.stop{background:#5b3030;border-color:#9a5050}.cue-list{width:100%;background:#11151a;border:1px solid #424955;border-radius:4px;padding:8px}
+.log{height:120px;overflow:auto;background:#0c0e12;border:1px solid #303641;border-radius:4px;padding:7px;font:11px/1.5 ui-monospace,monospace;color:#aeb8c7;white-space:pre-wrap}.warn{color:#ffd28c}.danger{color:#ff9c9c}
+.bottom{margin-top:9px;text-align:center;color:#6f7784;font-size:10px;padding:8px}
+@media(max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.toolbar .panel:first-child{grid-column:1/-1}.desk{grid-template-columns:1fr}.fixture-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:6px}.toolbar{grid-template-columns:1fr}.toolbar .panel:first-child{grid-column:auto}.fixture-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.presets{grid-template-columns:repeat(3,1fr)}.top{padding:0 8px}.showname{font-size:11px}}
+</style></head>
+<body>
+<header class="top"><div class="brand">NEIGHBOURHOOD</div><div class="showname">COMPACT XT <span class="small">/ LIGHTING</span></div><div class="status"><span id="dot" class="dot"></span><span id="status">OFFLINE</span></div></header>
+<main>
+<div class="toolbar">
+<section class="panel"><div class="panel-head">CONSOLE CONNECTION <span id="version" class="small">OpenCue REST</span></div><div class="panel-body">
+<div class="field"><label>API URL</label><input id="api" value="http://127.0.0.1:8000/api/v1" spellcheck="false"></div>
+<div class="field"><label>TOKEN</label><input id="token" type="password" placeholder="Paste OpenCue API token" autocomplete="off"></div>
+<div class="row"><button id="connect">CONNECT</button><button id="refresh">REFRESH SHOW</button><span class="small">Token stays in this tab's memory.</span></div>
+</div></section>
+<section class="panel"><div class="panel-head">GRAND MASTER</div><div class="panel-body">
+<div class="fader"><div class="row" style="justify-content:space-between"><b>MASTER</b><strong id="masterVal">100%</strong></div><input id="master" type="range" min="0" max="100" value="100"><button id="setMaster">SET MASTER</button></div>
+<div class="row" style="margin-top:7px"><button id="blackout" class="stop" style="flex:1">BLACKOUT</button><button id="clear" style="flex:1">CLEAR SELECTION</button></div>
+</div></section>
+<section class="panel"><div class="panel-head">PLAYBACK / CUE LIST</div><div class="panel-body">
+<select id="cuelist" class="cue-list"><option value="">Connect to load cue lists</option></select>
+<div class="transport" style="margin-top:8px"><button class="go" data-action="go">GO</button><button data-action="back">BACK</button><button data-action="pause">PAUSE</button><button data-action="resume">RESUME</button><button class="stop" data-action="stop">STOP</button><button data-action="fader">FADER 100%</button></div>
+</div></section>
+</div>
+<section class="panel" style="margin:0 0 9px">
+<div class="panel-head">ATMOSPHERE / AUDIENCE LIGHTING <span id="atmoStatus" class="small">DISCONNECTED</span></div>
+<div class="panel-body">
+<div class="row">
+<div style="flex:2;min-width:220px"><div class="small">ATMOSPHERE SERVER</div><input id="atmoUrl" value="" placeholder="http://atmosphere-pc:3000" style="width:100%;background:#101318;border:1px solid #424955;border-radius:4px;padding:8px;color:inherit"></div>
+<div style="flex:1;min-width:130px"><div class="small">STAFF PIN</div><input id="atmoPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Admin PIN" style="width:100%;background:#101318;border:1px solid #424955;border-radius:4px;padding:8px;color:inherit"></div>
+<button id="atmoConnect">CONNECT ATMOSPHERE</button>
+</div>
+<div class="row" style="margin-top:9px">
+<label class="small" for="atmoColor">AUDIENCE COLOUR</label><input id="atmoColor" type="color" value="#ff9f43" style="width:48px;height:34px;background:transparent;border:0">
+<label class="small" for="atmoBrightness">BRIGHTNESS</label><input id="atmoBrightness" type="range" min="0" max="255" value="180" style="flex:1;min-width:100px"><strong id="atmoBrightnessValue">180</strong>
+<select id="atmoEffect" style="background:#101318;border:1px solid #424955;border-radius:4px;padding:8px;color:inherit"><option value="1">Solid</option><option value="2">Slow pulse</option><option value="3">Gentle fade</option></select>
+<button id="atmoApply" class="go">SEND TO ATMOSPHERE</button><button id="atmoBlackout" class="stop">AUDIENCE BLACKOUT</button>
+</div>
+<p class="small">This controls the Atmosphere audience display. OpenCue remains the stage-fixture / DMX control connection above.</p>
+</div></section>
+<div class="desk">
+<div class="leftcol">
+<section class="panel"><div class="panel-head">FIXTURE SELECTION <span id="selectedCount">0 SELECTED</span></div><div class="section">
+<div class="groupbar"><button data-group="all">ALL FIXTURES</button><button data-group="ub9h">UB9H BARS</button><button data-group="par">STAGE PARS</button><button data-group="mover">MOVERS</button><button data-group="none">NONE</button></div>
+<div id="fixtures" class="fixture-grid"><div class="small">Connect to OpenCue to load patched fixtures.</div></div>
+</div></section>
+<section class="panel"><div class="panel-head">PROGRAMMER / COLOUR PRESETS</div><div class="section">
+<div class="presets">
+<button class="preset" data-color="#fff0d5" style="--swatch:#fff0d5">WARM WHITE</button><button class="preset" data-color="#e8f2ff" style="--swatch:#e8f2ff">COOL WHITE</button><button class="preset" data-color="#1236a8" style="--swatch:#1236a8">DEEP BLUE</button><button class="preset" data-color="#58aaff" style="--swatch:#58aaff">LIGHT BLUE</button>
+<button class="preset" data-color="#7736c8" style="--swatch:#7736c8">PURPLE</button><button class="preset" data-color="#e0009a" style="--swatch:#e0009a">MAGENTA</button><button class="preset" data-color="#d51e26" style="--swatch:#d51e26">RED</button><button class="preset" data-color="#ff7417" style="--swatch:#ff7417">ORANGE</button>
+<button class="preset" data-color="#ffbd35" style="--swatch:#ffbd35">AMBER</button><button class="preset" data-color="#16a65a" style="--swatch:#16a65a">GREEN</button><button class="preset" data-color="#00c7c9" style="--swatch:#00c7c9">CYAN</button><button class="preset" data-color="#ff78bd" style="--swatch:#ff78bd">PINK</button>
+</div><div class="row" style="margin-top:8px"><button id="applyDimmer">APPLY DIMMER</button><span class="small">Colour and dimmer commands affect selected fixtures.</span></div>
+</div></section>
+<section class="panel"><div class="panel-head">FIXTURE / PROGRAMMER DIMMER</div><div class="section faderrow">
+<div class="fader"><div class="row" style="justify-content:space-between"><b>DIMMER</b><strong id="dimVal">100%</strong></div><input id="dimmer" type="range" min="0" max="100" value="100"><button id="setDimmer">SET DIMMER</button></div>
+<div class="fader"><div class="row" style="justify-content:space-between"><b>CUE FADER</b><strong id="cueFaderVal">100%</strong></div><input id="cueFader" type="range" min="0" max="100" value="100"><button id="setCueFader">SET CUE FADER</button></div>
+</div></section>
+</div>
+<div class="rightcol">
+<section class="panel"><div class="panel-head">POSITION / MOVEMENT BANK</div><div class="section">
+<div class="presets">
+<button data-position="centre">CENTRE</button><button data-position="stage-left">STAGE LEFT</button><button data-position="stage-right">STAGE RIGHT</button><button data-position="audience">AUDIENCE</button><button data-position="ceiling">CEILING</button><button data-position="crossed">CROSSED</button>
+</div><p class="small warn">Position presets are visual placeholders until real pan/tilt values are programmed for each mover personality.</p>
+</div></section>
+<section class="panel"><div class="panel-head">EXECUTOR / QUICK ACTIONS</div><div class="section">
+<div class="transport"><button data-quick="warm">WORSHIP WARM</button><button data-quick="blue">WORSHIP BLUE</button><button data-quick="build">BUILD</button><button data-quick="peak">PEAK</button><button data-quick="soft">SOFT</button><button data-quick="blackout" class="stop">OUT</button></div>
+<p class="small">Quick actions are cue-list labels only until matching cues are programmed in OpenCue.</p>
+</div></section>
+<section class="panel"><div class="panel-head">CONSOLE FEEDBACK / API LOG</div><div class="section"><div id="log" class="log">Controller ready. Connect to OpenCue on your local network.</div></div></section>
+</div>
+</div>
+<script src="atmosphere.js"></script>\n<div class="bottom">NEIGHBOURHOOD CHURCH · LOCAL LAN CONTROL · KEEP API TOKENS PRIVATE</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let base='',token='',fixtures=[],selected=new Set(),cuelists=[];
+const log=(m,cls='')=>{const el=$('log');el.textContent=(new Date().toLocaleTimeString()+'  '+m+'\n'+el.textContent).slice(0,5000)};
+const setStatus=(s,on=false)=>{$('status').textContent=s;$('dot').classList.toggle('on',on)};
+const api=async(path,method='GET',body=null)=>{if(!base||!token)throw Error('Connect to OpenCue first');const r=await fetch(base+path,{method,headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const t=await r.text();let data;try{data=t?JSON.parse(t):{}}catch{data=t}if(!r.ok)throw Error('HTTP '+r.status+': '+(typeof data==='string'?data:JSON.stringify(data)));return data};
+const arr=data=>Array.isArray(data)?data:(data?.fixtures||data?.items||data?.data||[]);
+const idOf=f=>f.id??f.fixture_id??f.number;
+const nameOf=f=>f.name||f.label||('Fixture '+idOf(f));
+const groupOf=f=>{const n=nameOf(f).toLowerCase();if(n.includes('ub9')||n.includes('bar'))return'ub9h';if(n.includes('par')||n.includes('co-z')||n.includes('coz'))return'par';if(n.includes('tomshine')||n.includes('mover')||n.includes('moving'))return'mover';return'other'};
+function renderFixtures(){const host=$('fixtures');host.innerHTML='';fixtures.forEach((f,i)=>{const id=idOf(f);if(id==null)return;const b=document.createElement('button');b.className='fixture'+(selected.has(String(id))?' selected':'');b.innerHTML='<span class="num">FIXTURE '+String(id)+'</span><span class="name"></span><span class="addr"></span>';b.querySelector('.name').textContent=nameOf(f);b.querySelector('.addr').textContent=f.address!=null?'DMX '+f.address:(f.universe!=null?'U'+f.universe:'');b.onclick=()=>{const k=String(id);selected.has(k)?selected.delete(k):selected.add(k);renderFixtures()};host.appendChild(b)});$('selectedCount').textContent=selected.size+' SELECTED'}
+async function refresh(){const [fs,cs]=await Promise.all([api('/fixtures?include_state=true'),api('/cuelists')]);fixtures=arr(fs);cuelists=arr(cs);renderFixtures();const sel=$('cuelist');sel.innerHTML='';cuelists.forEach(c=>{const o=document.createElement('option');o.value=c.id??c.name;o.textContent=c.name??c.label??String(c.id);o.dataset.name=c.name??String(c.id);sel.appendChild(o)});if(!cuelists.length)sel.innerHTML='<option value="">No cue lists found</option>';log('Loaded '+fixtures.length+' fixtures and '+cuelists.length+' cue lists.');}
+async function connect(){base=$('api').value.trim().replace(/\/$/,'');token=$('token').value;if(!base||!token)throw Error('Enter the API URL and token');await api('/status');setStatus('CONNECTED',true);log('Connected to OpenCue.');await refresh()}
+function ids(){return [...selected].map(x=>Number(x)).filter(Number.isFinite)}
+async function command(path,method='POST',body=null){const r=await api(path,method,body);log(method+' '+path+' OK');return r}
+$('connect').onclick=async()=>{try{await connect()}catch(e){setStatus('ERROR');log(e.message,'danger')}};
+$('refresh').onclick=async()=>{try{await refresh()}catch(e){log(e.message,'danger')}};
+document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{const g=b.dataset.group;selected.clear();fixtures.filter(f=>g==='all'||groupOf(f)===g).forEach(f=>{if(idOf(f)!=null)selected.add(String(idOf(f)))});renderFixtures()});
+$('clear').onclick=()=>{selected.clear();renderFixtures()};
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=async()=>{try{const list=ids();if(!list.length)throw Error('Select at least one fixture');await command('/programmer/values','PUT',{fixtures:list,values:{color:b.dataset.color}})}catch(e){log(e.message,'danger')}});
+$('master').oninput=()=>$('masterVal').textContent=$('master').value+'%';
+$('setMaster').onclick=async()=>{try{await command('/master','PUT',{value:Number($('master').value)})}catch(e){log(e.message,'danger')}};
+$('blackout').onclick=async()=>{try{await command('/blackout','PUT',{enabled:true})}catch(e){log(e.message,'danger')}};
+$('dimmer').oninput=()=>$('dimVal').textContent=$('dimmer').value+'%';
+$('setDimmer').onclick=async()=>{try{const list=ids();if(!list.length)throw Error('Select at least one fixture');await command('/programmer/values','PUT',{fixtures:list,values:{dimmer:Number($('dimmer').value)}})}catch(e){log(e.message,'danger')}};
+$('applyDimmer').onclick=$('setDimmer').onclick;
+$('cueFader').oninput=()=>$('cueFaderVal').textContent=$('cueFader').value+'%';
+$('setCueFader').onclick=async()=>{try{const name=$('cuelist').selectedOptions[0]?.dataset.name;if(!name)throw Error('Choose a cue list');await command('/cuelists/'+encodeURIComponent(name)+'/fader','PUT',{value:Number($('cueFader').value)})}catch(e){log(e.message,'danger')}};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{try{const name=$('cuelist').selectedOptions[0]?.dataset.name;if(!name)throw Error('Choose a cue list');if(b.dataset.action==='fader')return $('setCueFader').click();await command('/cuelists/'+encodeURIComponent(name)+'/'+b.dataset.action)}catch(e){log(e.message,'danger')}});
+document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{if(b.dataset.quick==='blackout')$('blackout').click();else log('Program the matching '+b.dataset.quick.toUpperCase()+' cue in OpenCue and select its cue list.','warn')});
+document.querySelectorAll('[data-position]').forEach(b=>b.onclick=()=>log('Position preset "'+b.textContent.trim()+'" is not mapped yet. Set calibrated pan/tilt values for your movers before enabling it.','warn'));
+})();
+</script></body></html>
