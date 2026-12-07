@@ -22,13 +22,15 @@ function formatHexColor(red, green, blue) {
 }
 
 function chooseWinningSource(sources = [], now = Date.now(), maxAgeMs = 5000) {
-  const fresh = sources.filter((source) => !Number.isFinite(source.lastUpdated) || now - source.lastUpdated <= maxAgeMs);
+  const timestamps = sources.map((source) => source.lastUpdated).filter(Number.isFinite);
+  const newest = timestamps.length ? Math.max(...timestamps) : now;
+  const fresh = sources.filter((source) => !Number.isFinite(source.lastUpdated) || newest - source.lastUpdated <= maxAgeMs);
   return [...fresh].sort((a, b) => Number(b.priority || 0) - Number(a.priority || 0))[0] || null;
 }
 
 function parseArtDmxPacket(packet, { source = null, priority = 50 } = {}) {
-  if (!Buffer.isBuffer(packet) || packet.length < 18) return { ok: false, reason: 'artnet-length' };
-  if (packet.subarray(0, 8).toString('ascii') !== 'Art-Net\0') return { ok: false, reason: 'artnet-id' };
+  if (!Buffer.isBuffer(packet) || packet.subarray(0, 8).toString('ascii') !== 'Art-Net\0') return { ok: false, reason: 'artnet-identifier' };
+  if (packet.length < 18) return { ok: false, reason: 'artnet-length' };
   if (packet.readUInt16LE(8) !== 0x5000) return { ok: false, reason: 'artnet-opcode' };
   const universe = packet.readUInt16LE(14);
   const length = packet.readUInt16BE(16);
@@ -37,8 +39,8 @@ function parseArtDmxPacket(packet, { source = null, priority = 50 } = {}) {
 }
 
 function parseSacnPacket(packet, { source = null, sourceName = null, priority = 100 } = {}) {
-  if (!Buffer.isBuffer(packet) || packet.length < 127) return { ok: false, reason: 'sacn-length' };
-  if (packet.subarray(4, 16).toString('ascii').replace(/\0/g, '') !== 'ASC-E1.17') return { ok: false, reason: 'sacn-id' };
+  if (!Buffer.isBuffer(packet) || packet.subarray(4, 16).toString('ascii').replace(/\0/g, '') !== 'ASC-E1.17') return { ok: false, reason: 'sacn-root' };
+  if (packet.length < 127) return { ok: false, reason: 'sacn-length' };
   const universe = packet.readUInt16BE(113);
   const count = packet.readUInt16BE(123);
   if (count < 2 || count > 513 || packet.length < 125 + count) return { ok: false, reason: 'sacn-data-length' };
