@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createArtDmxPacket, parseArtDmxPacket } = require('../server/lighting');
+const { createArtDmxPacket, parseArtDmxPacket } = require('../server/dmx');
 
 test('Art-Net parser accepts valid DMX payloads', () => {
   const packet = createArtDmxPacket({ universe: 3, sequence: 7, channels: [255, 128, 64, 32, 0, 1] });
