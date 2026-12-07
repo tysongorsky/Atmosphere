@@ -1,5 +1,5 @@
 const dgram = require('node:dgram');
-const { createArtDmxPacket } = require('../server/lighting');
+const { createArtDmxPacket } = require('../server/dmx');
 
 const host = process.env.ARTNET_HOST || '127.0.0.1';
 const port = Number(process.env.ARTNET_PORT || 6454);
