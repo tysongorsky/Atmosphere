@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { chooseWinningSource } = require('../server/lighting');
+const { chooseWinningSource } = require('../server/dmx');
 
 test('Input arbitration picks highest priority source', () => {
   const sources = [
